@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Linking Friends - Activities</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- CSS CHO HEADER NAVIGATION --- */
+        .header-nav-link {
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            margin-left: 2.5rem;
+            opacity: 0.7;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .header-nav-link:hover,
+        .header-nav-link.active {
+            opacity: 1;
+            color: #008f4c !important;
+        }
+
+        .header-nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background-color: #008f4c;
+            transition: width 0.3s ease;
+        }
+
+        .header-nav-link:hover::after,
+        .header-nav-link.active::after {
+            width: 100%;
+        }
+
+        /* --- CSS CHO HEADER (Ảnh nền chữ đè lên) --- */
+        .page-banner {
+            position: relative;
+            /* CHÈN ẢNH NỀN HEADER Ở ĐÂY */
+            background-image: url('https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/487304182_1061326109363815_5020088140530043614_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHlX0HfTMXfSx9ClVM18GAMl9AefuatcCuX0B5-5q1wK4kwbGGri8tUl7xGVpU7_k1Z-FSrrgO--HVo6WA5nb_A&_nc_ohc=9BHjLi2UHqIQ7kNvwGOWoB-&_nc_oc=Adpb7HvLwdBDka3VPGvl62KdNLy37pOJkoTlAvov6H-nmfcNVlvVNo5t27hQHTjTwb4&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=AE1Wy5jhoLSEKpboVsJtMA&_nc_ss=7a3a8&oh=00_Af3OJPvEuiF5kvh2HagIOChbJghDQiaM2CBlHh7qvgmoCA&oe=69D4C537');
+            background-size: cover;
+            background-position: center;
+            padding: 140px 0 100px;
+            /* Tạo khoảng trống trên dưới cho to ra */
+            text-align: center;
+            color: white;
+        }
+
+        /* Lớp phủ mờ màu đen để chữ trắng nổi bật */
+        .page-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .page-banner .container {
+            position: relative;
+            z-index: 2;
+            /* Đẩy chữ lên trên lớp phủ */
+        }
+
+        .page-banner h1 {
+            font-size: 4.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .page-banner p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* --- CSS CHO CÁC SỰ KIỆN --- */
+        .event-section {
+            max-width: 1140px; /* Thêm giới hạn độ rộng để tránh kéo dài full màn hình làm mất mĩ quan */
+            margin: 0 auto 4rem; /* Cách đều các khối */
+            border-radius: 20px;
+            overflow: hidden; /* Cắt góc ảnh */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6); /* Bổ sung đổ bóng 3D sâu */
+            border: 1px solid rgba(255, 255, 255, 0.08); /* Viền mờ kim loại */
+            background-color: #0a0a0a;
+            
+            /* Hiệu ứng khi SCROLL */
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+
+        .event-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .event-section:hover {
+            box-shadow: 0 25px 50px rgba(0, 143, 76, 0.2); /* Sáng đèn màu xanh khi hover */
+        }
+
+        .event-text-box {
+            padding: 10% 12%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(0, 143, 76, 0.05) 0%, transparent 60%); /* Ánh sáng hắt nhẹ */
+        }
+
+        .event-title {
+            color: #008f4c;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Đường gạch dưới tự động chạy khi phần tử hiện ra */
+        .event-section.visible .event-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            height: 3px;
+            width: 40px;
+            background-color: #008f4c;
+            animation: expandLine 1s ease 0.5s forwards;
+            opacity: 0;
+        }
+        
+        @keyframes expandLine {
+            0% { width: 0; opacity: 0; }
+            100% { width: 60px; opacity: 1; }
+        }
+
+        .event-desc {
+            color: #cccccc;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* Wrapper tạo hiệu ứng zoom ảnh */
+        .event-section .col-md-6 {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .event-img {
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .event-section:hover .event-img {
+            transform: scale(1.05); /* Ảnh tự động zoom nhẹ siêu mượt */
+        }
+
+        /* Dải gradient mờ tạo chiều sâu chuyển giao giữa Ảnh và Text */
+        .event-section .order-1::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; right: 0;
+            width: 30%;
+            background: linear-gradient(to right, transparent, rgba(10,10,10,1));
+            z-index: 2;
+            pointer-events: none;
+        }
+        .event-section .order-md-2.col-md-6:has(.event-img)::before {
+            background: linear-gradient(to left, transparent, rgba(10,10,10,1));
+            left: 0; right: auto;
+        }
+
+        /* --- CSS CHO FOOTER BỐ CỤC 4 CỘT --- */
+        .custom-footer {
+            background-color: #000000;
+            padding: 60px 0 30px;
+            color: #ffffff;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .custom-footer h5 {
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            color: #008f4c;
+        }
+
+        .custom-footer ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .custom-footer ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .custom-footer ul li a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s;
+        }
+
+        .custom-footer ul li a:hover {
+            color: #ffffff;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-info i {
+            width: 25px;
+            font-size: 1.1rem;
+            color: #008f4c;
+        }
+    </style>
+    <script>
+        // AOS Scroll Animation
+        document.addEventListener("DOMContentLoaded", function () {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Kích hoạt khi cuộn đến 15% diện tích khối
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Chỉ chạy 1 lần để mượt
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.event-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</head>
+
+<body>
+
+    <header class="navbar p-3 position-absolute w-100" style="z-index: 1000; background: transparent;">
+        <div class="container-fluid d-flex align-items-center justify-content-between px-md-4">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <img src="https://scontent.fhan15-2.fna.fbcdn.net/v/t39.30808-6/485347421_1053043460192080_3093874011884093604_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=107&ccb=1-7&_nc_sid=53a332&_nc_eui2=AeFAXgijGn44TeuzUZF9VvKoU5X7SsBfvM1TlftKwF-8zQBePoN3glabDV97ZG4ACmcZh2WDjffzQtWESqFdCNuu&_nc_ohc=gqwcyPQe374Q7kNvwHyk-8z&_nc_oc=AdqS_UInd9lZ5qZ3E2tX2eWLjWDnhxZtDHBVYx-QxFFVPRQ2sP7tU0gdupQEy8j5di5vpt-Jpsdya0OXbGnDxY9P&_nc_zt=23&_nc_ht=scontent.fhan15-2.fna&_nc_gid=psEH7MZCIg4CSfWhfSc1Jg&_nc_ss=7a3a8&oh=00_Af3otmt9r_3izytXlhHaBZxOXxJoSPLImB3EZdqY-19ZOw&oe=69D3D0AA"
+                    alt="ELFs Logo" style="height: 50px;">
+            </a>
+            <nav class="d-none d-md-flex align-items-center">
+                <a class="header-nav-link" href="index.html">Home</a>
+                <a class="header-nav-link" href="about.html">About</a>
+                <a class="header-nav-link active" href="activities.html">Activities</a>
+                <a class="header-nav-link" href="projects.html">Projects</a>
+                <a class="header-nav-link" href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow-1">
+
+        <section class="page-banner">
+            <div class="container">
+                <h1>ACTIVITIES</h1>
+                <p>Driven by the desire to break down language barriers, ELFs offers a diverse range of activities
+                    designed to help you enhance your English proficiency, communicate confidently, and express your
+                    unique personality. Whether you are a newcomer taking your first steps or an academic high achiever,
+                    there is always a place for you at ELFs!</p>
+            </div>
+        </section>
+
+        <!-- CLUB INTERNAL EVENTS -->
+        <section class="container py-5 text-center">
+            <h2 class="fw-bold mb-4"
+                style="color: #008f4c; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 2rem;">
+                CLUB INTERNAL EVENTS</h2>
+            <p class="mx-auto" style="max-width: 900px; color: #cccccc; line-height: 1.8; font-size: 1.15rem;">
+                The club organizes a widely diverse range of events, spanning from competitions to engaging
+                extracurricular activities. Our members consistently cultivate their skills, reinforce their knowledge,
+                and bond with one another like a big family. Every event leaves an unforgettable and lasting impression,
+                creating cherished memories that extend well beyond their time in the club.
+            </p>
+        </section>
+
+        <!-- Sự kiện 1: FORTNIGHT -->
+        <section class="event-section row g-0" id="event-fortnight">
+            <div class="col-md-6 order-2 order-md-1">
+                <div class="event-text-box">
+                    <h3 class="event-title">FORTNIGHT</h3>
+                    <p class="event-desc">
+                        Fortnight meetings are engaging discussion sessions where members gather to converse about
+                        various pressing social issues entirely in English. These regular events are designed to create
+                        an open and supportive environment for everyone to express their viewpoints. By actively
+                        participating in these dynamic conversations, members not only overcome their language barriers
+                        but also significantly boost their confidence in daily communication. Furthermore, the
+                        interactive nature of Fortnight helps sharpen critical thinking and debating skills, empowering
+                        students to articulate and defend their ideas effectively.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 order-1 order-md-2">
+                <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/486603255_1058196256343467_630096268707833133_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeETWmKk4taVFJPLdhZuNAzCmu3m66mnrJOa7ebrqaeskwY53i703fCenhsVo217S8vBVib3bHwkKZ9V0ee1UKQ2&_nc_ohc=4gavoZF-1U0Q7kNvwGf5wRL&_nc_oc=AdoCxfcozDcUCFfRd1o7Wc7nf2eIeRzwRv2Y4egaZbP0LYa-c_M2A8-WSPwWipk4uwM&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=ud_dE86QenH32mgRtIUQeg&_nc_ss=7a3a8&oh=00_Af06nmVUlK0Z_QJ7ye0GWFm9bfcDs_S7AvqqfR0u9hdY9w&oe=69D5086E"
+                    alt="Big Game Training" class="event-img">
+            </div>
+        </section>
+
+        <!-- Sự kiện 2: OUTDOOR PICNIC -->
+        <section class="event-section row g-0" id="event-picnic">
+            <div class="col-md-6 order-1 order-md-1">
+                <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/485310903_1054840176679075_4205571971097286170_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeE55Ym5FDf1dVUYuppddWWJJdxRLxwb7CYl3FEvHBvsJtoQzv9ui4ftTbn-4JpnQwPoAGs-CQKBCEp51JJo5d-c&_nc_ohc=8u8OMrRiYfwQ7kNvwGPeor9&_nc_oc=AdppuJaS__aEPJvg2LTlyYPtOy5IwXpzbLKYA32zzhBoDvfR8tyOpjfIt2FDx9T7C7s&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=QltM2TSIYfPC911X7tEAvA&_nc_ss=7a3a8&oh=00_Af2LiJpT6vqgYH7gCepOSLOroqIR-57oAfZRTL_sTWDmiA&oe=69D4EDC6"
+                    alt="Dã ngoại" class="event-img">
+            </div>
+            <div class="col-md-6 order-2 order-md-2">
+                <div class="event-text-box">
+                    <h3 class="event-title">OUTDOOR PICNIC</h3>
+                    <p class="event-desc">
+                        Beyond academic pursuits, ELFs highly values our members' well-being by organizing refreshing
+                        outdoor getaways and picnic trips. These excursions provide the perfect opportunity for everyone
+                        to unwind, recharge, and take a well-deserved break after stressful days of studying and
+                        working. More than just a relaxing escape, these fun-filled bonding sessions foster a strong
+                        sense of community, allowing members to connect on a deeper personal level, share memorable
+                        moments, and build lasting friendships outside the classroom.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sự kiện 3: BONDING SESSIONS -->
+        <section class="event-section row g-0" id="event-bonding">
+            <div class="col-md-6 order-2 order-md-1">
+                <div class="event-text-box">
+                    <h3 class="event-title">BONDING SESSIONS</h3>
+                    <p class="event-desc">
+                        Besides our large-scale events, ELFs frequently hosts small, intimate bonding sessions. These
+                        cozy gatherings are thoughtfully designed to help members break the ice, feel closer, and build
+                        genuine connections with one another. Through interactive games, casual meetups, and heartfelt
+                        conversations, we aim to eliminate any sense of distance among members. These simple yet
+                        meaningful activities nurture a tight-knit community where everyone is valued, supported, and
+                        truly feels like they belong to the ELFs family.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 order-1 order-md-2">
+                <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/485750406_1054840106679082_8243166463531952818_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHNYZCEdtsFKChuAdL71sQZU5WOX_fm9NJTlY5f9-b00t7o4WY31yhFaw4HDxsNFwBuRCHKg5_9EacIC71zhI6i&_nc_ohc=xF2dvgfsXswQ7kNvwF2uXJn&_nc_oc=AdobOgPbxJVJi8c3316X1zWCU2dTXWfdigw9iPn3rlA-kQNXSinBp43pp6A8BnXNuFs&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=tpm55efrSR_88hLJ5QSJxQ&_nc_ss=7a3a8&oh=00_Af2bcju75tfVE-SKv6O1cWZtr1J5i398ymmWY-rBcujK_A&oe=69D5484D"
+                    alt="Event Image 5" class="event-img">
+            </div>
+        </section>
+
+        <!-- Sự kiện 4: LUNAR NEW YEAR CHALLENGE -->
+        <section class="event-section row g-0" id="event-tet">
+            <div class="col-md-6 order-1 order-md-1">
+                <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/649624640_1336605391835884_5301785819567689176_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeH_oNs4AUCEUvY4VodiR77XCK4lUWlxeUQIriVRaXF5RBpRiMPtWCl_0My7E3uSYUru9BidAY5VFcS7ZD032d6C&_nc_ohc=tx3hiHnbErQQ7kNvwEPFaOl&_nc_oc=AdpCFVxlb5KcmuFlIXSG9blm6thcwiloTBLZuBzjGB7r5-wvRU7uwjFaX2HOxwsc-Wc&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=JGY2_05YzMcwXuUlNwLZgQ&_nc_ss=7a3a8&oh=00_Af1lu9EH-d1z9Zvpqa6MQ6oMFig-o0EguAVK9s1ZcS0fEg&oe=69D55886"
+                    alt="Lunar New Year Challenge" class="event-img">
+            </div>
+            <div class="col-md-6 order-2 order-md-2">
+                <div class="event-text-box">
+                    <h3 class="event-title">LUNAR NEW YEAR CHALLENGE</h3>
+                    <p class="event-desc">
+                        To celebrate the traditional Tet holiday, ELFs hosts an exciting video-making challenge. Members
+                        are encouraged to record, edit, and share their unique Lunar New Year experiences entirely in
+                        English. This creative challenge is a wonderful opportunity to practice language storytelling
+                        while spreading the joyful, festive spirit among the community.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sự kiện 5: MALIBU MEMORIES -->
+        <section class="event-section row g-0" id="event-malibu">
+            <div class="col-md-6 order-2 order-md-1">
+                <div class="event-text-box">
+                    <h3 class="event-title">MALIBU MEMORIES</h3>
+                    <p class="event-desc">
+                        This special event captures the unforgettable moments of our members' military training program.
+                        By documenting their daily disciplines, camaraderie, and unique military experiences in short
+                        videos, &quot;Malibu Memories&quot; becomes a cherished digital diary that members will always
+                        look back on with immense pride and nostalgia.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 order-1 order-md-2">
+                <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/485729840_1054837546679338_2068696554675837327_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEgzco3zmr4jzCwl4eWqjIDX4NVbcThI7Jfg1VtxOEjstxdvLDjmS24z9Nhd7r5Wit54bYvbC7f1Q9W0VLz4KvN&_nc_ohc=pt4AwCazQLQQ7kNvwGANO6K&_nc_oc=AdoYgCMBGQo_fJnfHKKkewgIVBXNAkKKxd68ZwlVmOZvr16LpDs6dPD1WUy_vyK9ByQ&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=hsITl4ocq1XYrf_f9b5ncA&_nc_ss=7a3a8&oh=00_Af3cOPtanWpV0VYQITa1fQRGc9WNLzg8h5ahVLlK7F-Fug&oe=69D54837"
+                    alt="Malibu Memories" class="event-img">
+            </div>
+        </section>
+
+        <!-- Sự kiện 6: CLUB ANNIVERSARY -->
+        <section class="event-section row g-0" id="event-anniversary">
+            <div class="col-md-6 order-1 order-md-1">
+                <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/492006354_1075973617899064_7072247143383549874_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEQo2TAC3-c2IvR92pH4SGFd_B4P47hp2538Hg_juGnbtOEYAr5GR_t6uiXX3GxCsb8eLhoHIHHXyzhQAv862dc&_nc_ohc=3VfgZa38C48Q7kNvwGj1dTl&_nc_oc=AdoNyCm7TG_lmFwv80CvJIoy1gvQJ-Z9n3vhNSzFZIf7u34VWsA71m6paeTiE0siti4&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=sTqpz-btZePirKvIcpTs2g&_nc_ss=7a3a8&oh=00_Af2H4BsQCwmOfFPE-oNMssTXAbJeFFSgWcGryOA4SLZDwg&oe=69D534AB"
+                    alt="Club Anniversary" class="event-img">
+            </div>
+            <div class="col-md-6 order-2 order-md-2">
+                <div class="event-text-box">
+                    <h3 class="event-title">CLUB ANNIVERSARY</h3>
+                    <p class="event-desc">
+                        The Club Anniversary is a grand celebration to look back at everything we have overcome and
+                        achieved together over the past year. It serves not only as a nostalgic journey reflecting on
+                        our beautiful shared memories, but also officially marks a significant new milestone as we step
+                        toward an even brighter future for the ELFs community.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXTERNAL EVENTS DIVIDER -->
+        <section class="container py-5 text-center">
+            <h2 class="fw-bold mb-4"
+                style="color: #008f4c; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 2rem;">
+                EXTERNAL CLUB EVENTS</h2>
+            <p class="mx-auto" style="max-width: 900px; color: #cccccc; line-height: 1.8; font-size: 1.15rem;">
+                Aside from internal gatherings, ELFs actively organizes and participates in external language events to
+                connect with the broader community across the city. These outward-facing programs provide immense
+                opportunities for students to challenge themselves, network with industry professionals, and confidently
+                showcase their talents on larger public platforms.
+            </p>
+        </section>
+
+        <!-- Sự kiện 4: S2L CONTEST -->
+        <section class="event-section row g-0" id="event-s2l">
+            <div class="col-md-6 order-1 order-md-1">
+                <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/485608769_1054064296756663_3829261960479661506_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGDV02HNjA1bGKxBe23ElscdkYXMSuZ_Dx2RhcxK5n8PKkaL0tA7zLIEMfGO1YhC_LJa6Te6yTURckLCJlBrdne&_nc_ohc=9KHMQZuN6uYQ7kNvwELV33t&_nc_oc=Adog1e8slyxQMCS5W_CzWOuO9JLzE7zpy_o9d_EksitSslegyUCNNVN9QAez8qIviQg&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=nBrB6hfRccoCnFG3geCEDw&_nc_ss=7a3a8&oh=00_Af3FjC3zDfIeX8SrP4LVhaKo476bmFw9As8DFobHUaXM5w&oe=69D547F2"
+                    alt="Event Image 4" class="event-img">
+            </div>
+            <div class="col-md-6 order-2 order-md-2">
+                <div class="event-text-box">
+                    <h3 class="event-title">S2L CONTEST</h3>
+                    <p class="event-desc">
+                        Co-organized by ELFs and S4C, the S2L contest is a city-wide competition open to universities
+                        across Hanoi. This large-scale event brings together talented students with exceptional English
+                        singing voices. By harmonizing music and language learning, the contest creates a vibrant and
+                        engaging playground for those who share a deep passion for English. It is not just a fierce
+                        competition, but a dazzling stage where students can confidently showcase their artistic
+                        talents, connect with peers, and celebrate their love for the language.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sự kiện 5: MOCK TOEIC EXAMS -->
+        <section class="event-section row g-0" id="event-toeic">
+            <div class="col-md-6 order-2 order-md-1">
+                <div class="event-text-box">
+                    <h3 class="event-title">MOCK TOEIC EXAMS</h3>
+                    <p class="event-desc">
+                        ELFs proudly hosts expanded Mock TOEIC Exams that go beyond our internal community. These exams
+                        are open to all students, providing a professional and accessible platform for participants to
+                        accurately evaluate their English proficiency. By taking part in these simulations, you can gain
+                        a clear understanding of your current standing and identify specific areas for improvement.
+                        Whether you are an ELFs member or a student from outside the club, this is your opportunity to
+                        challenge yourself, gauge your competitive edge, and better prepare for your official
+                        international certification.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 order-1 order-md-2">
+                <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/485348612_1054549173374842_1107519196295201119_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeE-TKxlf6kQtR0HSjgZb2z536yIdJqmrjHfrIh0mqauMVrh5p-FcsyzvZzUNRFAuYh_egtvpC9V6IX8lb-yVoxw&_nc_ohc=De74PJEXPBYQ7kNvwFwPlan&_nc_oc=AdoNIhCh9ihnrbObaN87-UrFl-mj4nbK2R19A56Zj55dyUIYjbU-EvFn53zEyTP9Q88&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=EJNm2o9vdkbFIKgdXckD6g&_nc_ss=7a3a8&oh=00_Af0ZTEVLn3OL-FlX3hx06qqaoK8cffBJUU8hGKpGaCS-nQ&oe=69D4EB4F"
+                    alt="Event Image 3" class="event-img">
+            </div>
+        </section>
+
+        <!-- Sự kiện 6: WELCOMING INTERNATIONAL PARTNERS -->
+        <section class="event-section row g-0" id="event-welcome">
+            <div class="col-md-6 order-1 order-md-1">
+                <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/482354105_1046901470806279_8127946324434437011_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFNiX5yClOMclC1MxdptdoRkYowxhx1QTeRijDGHHVBN0CUGINdbrfoii7hSVrVMtVHVEDmfVA6zjorM6AH4RA6&_nc_ohc=6uGpyH4e3H8Q7kNvwFpfrxZ&_nc_oc=AdoT38Fz_GBIfV5M4edUZSElblb3mUdGs_Ldoap49HX-RN9k-q-7lw-gDaz3_v2hZpM&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=7MWfgUU4llCxICNbvcXCgA&_nc_ss=7a3a8&oh=00_Af2rlNsR3bow7Q5AIIQEB7mfs59GOoH7qraiwlWhMDTlhA&oe=69D51D55"
+                    alt="Welcoming Partners" class="event-img">
+            </div>
+            <div class="col-md-6 order-2 order-md-2">
+                <div class="event-text-box">
+                    <h3 class="event-title">WELCOMING INTERNATIONAL PARTNERS</h3>
+                    <p class="event-desc">
+                        A newly introduced initiative, this event focuses on warmly receiving foreign delegates and
+                        partner students. Members will have the unique privilege of acting as cultural ambassadors,
+                        guiding our partners through engaging experiences entirely in English. This is a tremendous step
+                        forward for ELFs to expand its global footprint, establish intercultural friendships, and give
+                        members practical, real-world conversational exposure.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="custom-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0 contact-info">
+                    <h4 class="fw-bold mb-4" style="color: #008f4c;">ELF Club</h4>
+                    <p><i class="fas fa-phone-alt"></i> 0123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> elfclub@gmail.com</p>
+                    <p><i class="fas fa-globe"></i> elfclub.com</p>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>INTERNAL EVENTS</h5>
+                    <ul>
+                        <li><a href="#event-fortnight">Fortnight</a></li>
+                        <li><a href="#event-picnic">Outdoor Picnic</a></li>
+                        <li><a href="#event-bonding">Bonding Sessions</a></li>
+                        <li><a href="#event-tet">Lunar New Year</a></li>
+                        <li><a href="#event-malibu">Malibu Memories</a></li>
+                        <li><a href="#event-anniversary">Club Anniversary</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>EXTERNAL EVENTS</h5>
+                    <ul>
+                        <li><a href="#event-s2l">S2L Contest</a></li>
+                        <li><a href="#event-toeic">Mock TOEIC Exams</a></li>
+                        <li><a href="#event-welcome">Welcome Partners</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5>OTHER PAGES</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="activities.html" style="color: #008f4c;">Activities</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

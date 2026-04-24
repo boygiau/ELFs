@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Linking Friends - About Us</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- CSS CHO HEADER NAVIGATION --- */
+        .header-nav-link {
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            margin-left: 2.5rem;
+            opacity: 0.7;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .header-nav-link:hover,
+        .header-nav-link.active {
+            opacity: 1;
+            color: #008f4c !important;
+        }
+
+        .header-nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background-color: #008f4c;
+            transition: width 0.3s ease;
+        }
+
+        .header-nav-link:hover::after,
+        .header-nav-link.active::after {
+            width: 100%;
+        }
+
+        /* --- CSS CHO HEADER (Ảnh nền chữ đè lên) --- */
+        .page-banner {
+            position: relative;
+            background-image: url('https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/482245820_1046352320861194_6650641097673688691_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFZ5p1FC7jNXtOAW67rtdMQCtG41P8pY9wK0bjU_ylj3MCcSr8jGQvWzC-UBDfcWfGgRRFeLv1zYRQizSgr0Ocx&_nc_ohc=7gQQE0xIk3UQ7kNvwHxZZ2F&_nc_oc=AdpBrg8S3DxnFC33xqLdxxTO2IBfaLOusy70oumoYdwBN2m5VukNVFB1cewjpeqi2JM&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=NoblMz9RY9qWLaIlDMiGeA&_nc_ss=7a3a8&oh=00_Af30wmmdwxD0KV24WOaryxTKZ44NS9dPvb5KkaSHt8uXaA&oe=69D5351B');
+            background-size: cover;
+            background-position: center;
+            padding: 140px 0 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .page-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .page-banner .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-banner h1 {
+            font-size: 4.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .page-banner p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* --- CSS CHO CÁC KHỐI NỘI DUNG --- */
+        .event-section {
+            margin-bottom: 0;
+        }
+
+        .event-text-box {
+            background-color: #000000;
+            padding: 12%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .event-title {
+            color: #008f4c;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .event-desc {
+            color: #cccccc;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .event-desc ul {
+            padding-left: 1.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-desc ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .event-img {
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+            object-fit: cover;
+        }
+
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 143, 76, 0.2) !important;
+        }
+
+        /* --- CSS HIỆU ỨNG POP-UP CHUYÊN NGHIỆP --- */
+        .modal.fade .modal-dialog {
+            transform: scale(0.95) translateY(-30px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .modal.show .modal-dialog {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        .custom-modal-content {
+            background: linear-gradient(145deg, #111111, #080808);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        .custom-modal-content::before {
+            content: '';
+            position: absolute;
+            top: -50px; right: -50px;
+            width: 150px; height: 150px;
+            background: radial-gradient(circle, rgba(0,143,76,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* --- CSS CHO FOOTER --- */
+        .custom-footer {
+            background-color: #000000;
+            padding: 60px 0 30px;
+            color: #ffffff;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .custom-footer h5 {
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            color: #008f4c;
+        }
+
+        .custom-footer ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .custom-footer ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .custom-footer ul li a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s;
+        }
+
+        .custom-footer ul li a:hover {
+            color: #ffffff;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-info i {
+            width: 25px;
+            font-size: 1.1rem;
+            color: #008f4c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar p-3 position-absolute w-100" style="z-index: 1000; background: transparent;">
+        <div class="container-fluid d-flex align-items-center justify-content-between px-md-4">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <img src="https://scontent.fhan15-2.fna.fbcdn.net/v/t39.30808-6/485347421_1053043460192080_3093874011884093604_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=107&ccb=1-7&_nc_sid=53a332&_nc_eui2=AeFAXgijGn44TeuzUZF9VvKoU5X7SsBfvM1TlftKwF-8zQBePoN3glabDV97ZG4ACmcZh2WDjffzQtWESqFdCNuu&_nc_ohc=gqwcyPQe374Q7kNvwHyk-8z&_nc_oc=AdqS_UInd9lZ5qZ3E2tX2eWLjWDnhxZtDHBVYx-QxFFVPRQ2sP7tU0gdupQEy8j5di5vpt-Jpsdya0OXbGnDxY9P&_nc_zt=23&_nc_ht=scontent.fhan15-2.fna&_nc_gid=psEH7MZCIg4CSfWhfSc1Jg&_nc_ss=7a3a8&oh=00_Af3otmt9r_3izytXlhHaBZxOXxJoSPLImB3EZdqY-19ZOw&oe=69D3D0AA"
+                    alt="ELFs Logo" style="height: 50px;">
+            </a>
+            <nav class="d-none d-md-flex align-items-center">
+                <a class="header-nav-link" href="index.html">Home</a>
+                <a class="header-nav-link active" href="about.html">About</a>
+                <a class="header-nav-link" href="activities.html">Activities</a>
+                <a class="header-nav-link" href="projects.html">Projects</a>
+                <a class="header-nav-link" href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow-1">
+
+        <section class="page-banner">
+            <div class="container">
+                <h1>ABOUT US</h1>
+                <p>Your journey at ELFs English Club begins right here, where you’ll discover an environment for
+                    learning, collaborating, and connecting with others. Join us and learn more about our club’s
+                    history, values, and special moments that make us who we are.</p>
+            </div>
+        </section>
+
+        <!-- TITLE -->
+        <section class="container py-5 text-center mt-4">
+            <h2 class="fw-bold mb-4"
+                style="color: #ffffff; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 4px; font-size: 2.5rem;">
+                WHO WE ARE</h2>
+            <div style="width: 60px; height: 3px; background-color: #008f4c; margin: 0 auto;"></div>
+        </section>
+
+        <!-- CARDS GRID -->
+        <section class="container mb-5 pb-5">
+            <div class="row g-4 justify-content-center">
+                <!-- CARD 1: HISTORY -->
+                <div class="col-md-4">
+                    <div class="card h-100 bg-transparent text-white border-0 hover-card" data-bs-toggle="modal"
+                        data-bs-target="#historyModal" style="cursor: pointer;">
+                        <div class="overflow-hidden" style="height: 240px;">
+                            <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/482247113_1050652643764495_912195177617390418_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFTK1J1KTXbvlZMfgXMuXNfzdJs7g8oLafN0mzuDygtp--U-tmX5bK9tWAqYbBy13ebaq81RRo8VVO7o8NJIZZ1&_nc_ohc=RBxwtrUKvc0Q7kNvwFtA_m3&_nc_oc=Adoga6_CI93pSGPyVVWILp1qCEiLOU6LwSRgNGXkuRf9odcOEX59iFQ7844Pag0NCCs&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=HkFVjes5FfSAOnyslT8YlQ&_nc_ss=7a3a8&oh=00_Af0bD3CsacrvWnDl-45KfEwTkvkbZr72q0kJXozvdV3nSQ&oe=69D553AD"
+                                class="card-img-top w-100 h-100" style="object-fit: cover;" alt="History">
+                        </div>
+                        <div class="card-body p-4 text-center" style="background-color: #111111;">
+                            <h4 class="card-title fw-bold mb-3"
+                                style="color: #008f4c; font-family: 'Montserrat', sans-serif; letter-spacing: 1px;">OUR
+                                HISTORY & MISSION</h4>
+                            <p class="card-text text-light opacity-75" style="font-size: 0.95rem;">
+                                The ELFs English Club was established with the aim of creating opportunities for its
+                                members to make connections...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: ACTIVITIES -->
+                <div class="col-md-4">
+                    <div class="card h-100 bg-transparent text-white border-0 hover-card" data-bs-toggle="modal"
+                        data-bs-target="#activitiesModal" style="cursor: pointer;">
+                        <div class="overflow-hidden" style="height: 240px;">
+                            <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/485410493_1053865386776554_4469668145398067326_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeESyqqY-VBI_ic6n7x3bIJ_MhKk086Uc7syEqTTzpRzu2LLFLFE8glyz96i6r1tUVGvSiiZHbjblcqYvST7-DbH&_nc_ohc=0USVOzHi5CYQ7kNvwER9XxI&_nc_oc=AdqstNSHtUMmWqsuMQ1WbukpoRqX0U3Jqg4FnVD-fJDyCjIoeNg6nc506uCVq2nX92M&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=0H3n3ODrO6ikjf8oANxmnQ&_nc_ss=7a3a8&oh=00_Af1quDJfGbw7X1bwXY0Iek_tOSTiSTrkWDVHUlsWn2YXCw&oe=69D55F24"
+                                class="card-img-top w-100 h-100" style="object-fit: cover;" alt="Activities">
+                        </div>
+                        <div class="card-body p-4 text-center" style="background-color: #111111;">
+                            <h4 class="card-title fw-bold mb-3"
+                                style="color: #008f4c; font-family: 'Montserrat', sans-serif; letter-spacing: 1px;">WHAT
+                                WE DO</h4>
+                            <p class="card-text text-light opacity-75" style="font-size: 0.95rem;">
+                                Over the years since its establishment, ELFs has organised various activities to
+                                strengthen unity and improve members’ English proficiency...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: VISION -->
+                <div class="col-md-4">
+                    <div class="card h-100 bg-transparent text-white border-0 hover-card" data-bs-toggle="modal"
+                        data-bs-target="#visionModal" style="cursor: pointer;">
+                        <div class="overflow-hidden" style="height: 240px;">
+                            <img src="https://scontent.fhan18-1.fna.fbcdn.net/v/t39.30808-6/485729840_1054837546679338_2068696554675837327_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEgzco3zmr4jzCwl4eWqjIDX4NVbcThI7Jfg1VtxOEjstxdvLDjmS24z9Nhd7r5Wit54bYvbC7f1Q9W0VLz4KvN&_nc_ohc=pt4AwCazQLQQ7kNvwGANO6K&_nc_oc=AdoYgCMBGQo_fJnfHKKkewgIVBXNAkKKxd68ZwlVmOZvr16LpDs6dPD1WUy_vyK9ByQ&_nc_zt=23&_nc_ht=scontent.fhan18-1.fna&_nc_gid=hsITl4ocq1XYrf_f9b5ncA&_nc_ss=7a3a8&oh=00_Af3cOPtanWpV0VYQITa1fQRGc9WNLzg8h5ahVLlK7F-Fug&oe=69D54837"
+                                class="card-img-top w-100 h-100" style="object-fit: cover;" alt="Vision">
+                        </div>
+                        <div class="card-body p-4 text-center" style="background-color: #111111;">
+                            <h4 class="card-title fw-bold mb-3"
+                                style="color: #008f4c; font-family: 'Montserrat', sans-serif; letter-spacing: 1px;">
+                                VISION & FUTURE</h4>
+                            <p class="card-text text-light opacity-75" style="font-size: 0.95rem;">
+                                In the future, ELFs English Club will continue to play a key role as the leading
+                                academic club in the field of foreign languages...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODALS -->
+        <!-- History Modal -->
+        <div class="modal fade" id="historyModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content text-white custom-modal-content">
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 top-0 m-4"
+                        data-bs-dismiss="modal" aria-label="Close" style="z-index: 10;"></button>
+                    <div class="modal-body p-5">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold d-inline-block position-relative"
+                                style="color: #008f4c; font-family: 'Montserrat', sans-serif; letter-spacing: 2px; padding-bottom: 12px;">
+                                OUR HISTORY & MISSION
+                                <span style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 3px; background-color: #008f4c;"></span>
+                            </h3>
+                        </div>
+                        <p class="mb-0"
+                            style="color: #cccccc; line-height: 1.8; font-size: 1.1rem; text-align: justify;">
+                            The ELFs English Club was established with the aim of creating opportunities for its members to make connections within the community, through using English as a primary language; which is deeply rooted in the club’s original name - <strong>English Linking Friends</strong>.
+                            <br><br>
+                            Since its founding on <strong>28/03/2009</strong>, the ELFs English Club has been active for over 16 years. From the early days, ELFs has provided students with an immersive English environment and has achieved notable success, becoming a leading language club within the institution. With a strong foundation and growing influence, the club continues to thrive and embark on uncharted waters ahead.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activities Modal -->
+        <div class="modal fade" id="activitiesModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content text-white custom-modal-content">
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 top-0 m-4"
+                        data-bs-dismiss="modal" aria-label="Close" style="z-index: 10;"></button>
+                    <div class="modal-body p-5">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold d-inline-block position-relative"
+                                style="color: #008f4c; font-family: 'Montserrat', sans-serif; letter-spacing: 2px; padding-bottom: 12px;">
+                                WHAT WE DO
+                                <span style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 3px; background-color: #008f4c;"></span>
+                            </h3>
+                        </div>
+                        <div style="color: #cccccc; line-height: 1.8; font-size: 1.1rem; text-align: justify;">
+                            Over the years since its establishment, ELFs has organised various activities such as:
+                            <ul style="padding-left: 1.5rem; margin-top: 1rem; margin-bottom: 1rem;">
+                                <li style="margin-bottom: 0.5rem;">Bonding sessions and Fortnight meetings to strengthen unity and improve members’ English proficiency.</li>
+                                <li style="margin-bottom: 0.5rem;">Creating and supporting content and design for English publications.</li>
+                                <li style="margin-bottom: 0.5rem;">Organising mock TOEIC exams and co-hosting the “Sing to Learn” contest.</li>
+                                <li style="margin-bottom: 0.5rem;">Hosting Webinars and offering consultation and support to help students exchange knowledge.</li>
+                            </ul>
+                            ELFs will continue to expand its events, welcoming students of all proficiencies—from newcomers to those with 990 TOEIC or 7.5 IELTS.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vision Modal -->
+        <div class="modal fade" id="visionModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content text-white custom-modal-content">
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 top-0 m-4"
+                        data-bs-dismiss="modal" aria-label="Close" style="z-index: 10;"></button>
+                    <div class="modal-body p-5">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold d-inline-block position-relative"
+                                style="color: #008f4c; font-family: 'Montserrat', sans-serif; letter-spacing: 2px; padding-bottom: 12px;">
+                                VISION & FUTURE
+                                <span style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 3px; background-color: #008f4c;"></span>
+                            </h3>
+                        </div>
+                        <p class="mb-0"
+                            style="color: #cccccc; line-height: 1.8; font-size: 1.1rem; text-align: justify;">
+                            In the future, ELFs English Club will continue to play a key role as the leading academic club in the field of foreign languages at the Posts and Telecommunications Institute of Technology (PTIT). We aim to continuously improve English proficiency, develop essential soft skills, create academic and educational contents, expand cooperation both within and beyond the institution, and open up opportunities to reach international standards, all the while making positive contributions to developing a better community.
+                            <br><br>
+                            This vision represents a long-term commitment, encouraging every ELFs member to stay motivated and keep on striving to achieve even greater accomplishments. Every success is the result of countless hours of dedication and diligence, as each member is not merely a creator, but is also the goal, the catalyst, and the manpower of our club.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="custom-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0 contact-info">
+                    <h4 class="fw-bold mb-4" style="color: #008f4c;">ELF Club</h4>
+                    <p><i class="fas fa-phone-alt"></i> 0123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> elfclub@gmail.com</p>
+                    <p><i class="fas fa-globe"></i> elfclub.com</p>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>ABOUT ELFS</h5>
+                    <ul>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#historyModal">History & Mission</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#activitiesModal">What We Do</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#visionModal">Vision & Future</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>OUR COMMUNITY</h5>
+                    <ul>
+                        <li><a href="#">Members</a></li>
+                        <li><a href="https://www.facebook.com/elfsclubptit" target="_blank">Join Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5>OTHER PAGES</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html" style="color: #008f4c;">About</a></li>
+                        <li><a href="activities.html">Activities</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
